@@ -1,163 +1,339 @@
-# 10x10 Custom Logo Canopy Tent — 3D Interactive Product Configurator
+# ⛺ 10×10 Custom Logo Canopy Tent Configurator
 
-A full-stack, interactive 3D + 2D product configurator inspired by the [MVP Visuals 10x10 Custom Canopy Tent](https://mvpvisuals.com/products/10x10-custom-canopy-tent) customization experience. Built with React, TypeScript, Three.js / React Three Fiber, Fabric.js, Zustand, Tailwind CSS, jsPDF, and Node.js + Express.
+### Interactive 3D Product Customization | Full-Stack Web Application
 
----
+<p align="center">
+  <a href="https://canopy-configurator-lime.vercel.app/">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Try_Configurator-16A34A?style=for-the-badge" alt="Live Demo"/>
+  </a>
+</p>
 
-## Features
+<p align="center">
+  <a href="https://github.com/cse23r01a05cq/canopy-configurator">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
+  </a>
+</p>
 
-- **Real GLB 3D Tent Rendering (`public/models/`)**:
-  - Loads supplied `.glb` canopy models (`Tent_8_8.glb`, `Tent 6.5_6.5.glb`, `Tent_5_5.glb`) via React Three Fiber and `@react-three/drei`.
-  - Automatic centering, ground alignment, dynamic scale normalization, OrbitControls, studio lighting, shadows, and camera angle presets (`3/4`, `Front`, `Side`, `Top`, `Reset`).
-  - Reusable node/material mapping system (`src/utils/modelMapping.ts`) handles geometry/material differences across all three supplied GLBs.
-- **Independent Product & Hardware Configuration**:
-  - **Frame Kits**: Canopy with Frame (`$849` base), Canopy Only (No Frame), Canopy with Light-Up Frame (with glowing LED truss strips and interior lighting).
-  - **Side Walls**: None, 1 Wall (Single/Double-Sided Print), 3 Walls (Single/Double-Sided Print).
-  - **Half Walls**: None, Set of 2 (Single/Double-Sided Print).
-- **Synchronized 2D Fabric.js Editor & 3D Preview**:
-  - Centralized Zustand configuration state (`src/store/configuratorStore.ts`).
-  - Live 2D editing per independent tent section (`roof`, `frontWall`, `leftWall`, `rightWall`, `halfWalls`) with drag, resize, rotate, inline text editing, PNG/JPG/SVG logo upload (max 5 MB), font family/size/color controls, layer deletion, and undo/reset.
-  - Real-time texture compositing onto both the GLB roof/valance UV atlas (`flipY = false`) and dynamically fitted 3D wall panels.
-- **Backend Dynamic Pricing API (`POST /api/pricing/calculate`)**:
-  - All variant pricing and customization surcharges live in `server/services/pricingEngine.ts` (isolated from React UI components) with loading and error/retry states.
-- **Mock Shopify Cart Integration (`POST /api/cart/add`)**:
-  - Isolated mock Shopify Storefront service (`server/services/shopifyService.ts`) recording `configurationId`, variant SKU, itemized pricing, uploaded asset metadata, and full configuration JSON. *(Explicitly mocked — no real Shopify checkout or order is created.)*
-- **Production Summary PDF Export (`jsPDF`)**:
-  - Generates a downloadable specification PDF (`src/services/pdfService.ts`) containing Configuration ID, timestamp, hardware selections, section color swatches, logo/text placement metrics, itemized pricing, and live **3D + 2D preview screenshots**.
-- **Embeddable Iframe Mode**:
-  - Supports `?embed=true` and `/embed` routes with zero dependency on parent page CSS.
+A full-stack interactive product configurator that allows users to design and customize their own branded canopy tents through a synchronized **3D product preview and 2D canvas editor**.
+
+Built using React, TypeScript, Three.js, React Three Fiber, Fabric.js, Zustand, and Node.js. The application supports real-time product customization, logo uploads, dynamic pricing, PDF specification generation, and an embeddable configurator interface.
+
+Inspired by the [MVP Visuals 10×10 Custom Canopy Tent](https://mvpvisuals.com/products/10x10-custom-canopy-tent) customization experience.
 
 ---
 
-## Technology Stack
+## ✨ Key Features
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide React
-- **3D Engine**: Three.js, `@react-three/fiber`, `@react-three/drei`
-- **2D Canvas**: Fabric.js v6
-- **State Management**: Zustand
-- **PDF Export**: jsPDF
-- **Backend**: Node.js, Express, CORS, `tsx`
+### 🏕️ Interactive 3D Product Visualization
+- Loads real GLB canopy models using Three.js and React Three Fiber.
+- Supports multiple tent model sizes: 8×8, 6.5×6.5, and 5×5.
+- Automatic model centering, scaling, and ground alignment.
+- Interactive rotation and zoom using OrbitControls.
+- Dedicated camera presets: 3/4 View, Front, Side, Top, and Reset.
+- Studio lighting, shadows, and realistic material rendering.
+- Dynamic side-wall and half-wall generation based on model dimensions.
+
+### 🎨 Advanced Product Customization
+- **Frame Kits:** Canopy with Frame, Canopy Only, and Light-Up LED Frame.
+- **Full Side Walls:** None, 1 Wall, or 3 Walls.
+- **Half Walls:** None or Set of 2.
+- Single-sided and double-sided printing options.
+- Independent customization of individual tent sections.
+- Color selection and branded artwork placement.
+
+### 🖌️ Synchronized 2D Design Editor
+- Fabric.js-powered canvas editor.
+- Separate editing areas for:
+  - Roof and Valance
+  - Back Wall
+  - Left Side Wall
+  - Right Side Wall
+  - Half Walls
+- Upload custom PNG, JPG, and SVG logos (up to 5 MB).
+- Add and edit text with font, size, and color controls.
+- Drag, resize, and rotate design elements.
+- Layer management, deletion, undo, and reset.
+- Real-time synchronization between 2D artwork and 3D tent textures.
+
+### 💰 Dynamic Pricing Engine
+- Backend-driven pricing calculations using Express.js.
+- Independent pricing logic separated from frontend components.
+- Automatic calculation of hardware and customization charges.
+- Itemized pricing breakdown.
+- Loading, error, and retry handling.
+
+### 🛒 Mock Shopify Cart Integration
+- Add customized products to the cart.
+- Generate unique configuration IDs.
+- Store selected variants, SKU information, and pricing.
+- Preserve uploaded asset metadata and complete configuration JSON.
+- Isolated storefront service designed for future Shopify integration.
+
+### 📄 PDF Specification Export
+Generate downloadable product specification PDFs containing:
+- Configuration ID and timestamp.
+- Selected frame and hardware options.
+- Section colors and artwork details.
+- Logo and text placement information.
+- Itemized pricing breakdown.
+- 3D product preview and 2D design screenshots.
+
+### 🌐 Embeddable Configurator
+- Supports `?embed=true` and `/embed` routes.
+- Can be embedded into external websites using an iframe.
+- Isolated styling to avoid conflicts with parent-page CSS.
 
 ---
 
-## Installation & Running Locally
+## 🛠️ Technology Stack
 
-### 1. Install dependencies
+| Category | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| 3D Rendering | Three.js, React Three Fiber, Drei |
+| 2D Editor | Fabric.js v6 |
+| State Management | Zustand |
+| Backend | Node.js, Express.js |
+| PDF Generation | jsPDF |
+| Icons | Lucide React |
+| Development | npm, tsx |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+canopy-configurator/
+│
+├── src/
+│   ├── components/
+│   │   ├── configurator/
+│   │   │   ├── ProductOptions
+│   │   │   ├── ColorPicker
+│   │   │   ├── LogoUploader
+│   │   │   ├── TextEditor
+│   │   │   └── PositionControls
+│   │   │
+│   │   ├── editor/
+│   │   │   └── CanvasEditor
+│   │   │
+│   │   ├── preview/
+│   │   │   ├── Scene
+│   │   │   └── Tent3D
+│   │   │
+│   │   └── common/
+│   │       ├── PriceSummary
+│   │       └── CartDrawer
+│   │
+│   ├── store/
+│   │   └── configuratorStore.ts
+│   │
+│   ├── services/
+│   │   ├── pricingService.ts
+│   │   ├── shopifyService.ts
+│   │   └── pdfService.ts
+│   │
+│   ├── utils/
+│   │   ├── modelMapping.ts
+│   │   ├── sectionSpecs.ts
+│   │   └── textureCompositor.ts
+│   │
+│   └── types/
+│
+├── server/
+│   ├── routes/
+│   │   ├── pricing.ts
+│   │   └── cart.ts
+│   │
+│   ├── services/
+│   │   ├── pricingEngine.ts
+│   │   └── shopifyService.ts
+│   │
+│   └── server.ts
+│
+├── public/
+│   └── models/
+│       ├── Tent_8_8.glb
+│       ├── Tent 6.5_6.5.glb
+│       └── Tent_5_5.glb
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js (18 or later recommended)
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/cse23r01a05cq/canopy-configurator.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd canopy-configurator
+```
+
+### 3. Install Dependencies
+
 ```bash
 npm install
 ```
 
-### 2. Start both Frontend (Vite) and Backend (Express)
+### 4. Start Frontend and Backend
+
 ```bash
 npm run dev
 ```
-- **Frontend UI**: `http://localhost:5173`
-- **Embeddable Iframe Route**: `http://localhost:5173/?embed=true` (or `/embed`)
-- **Backend API**: `http://localhost:4000` (proxied automatically via `/api` in Vite)
 
-### Individual Scripts
-- `npm run dev:server` — Run Express API (`server/server.ts`) on port `4000`
-- `npm run dev:client` — Run Vite dev server on port `5173`
-- `npm run build` — Typecheck (`tsc --noEmit`) and build production frontend (`dist/`)
+### 5. Open the Application
 
----
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:4000 |
+| Embedded Mode | http://localhost:5173/?embed=true |
 
-## Architecture & Reusability
+### Individual Commands
 
-```text
-src/
-  components/
-    configurator/   # ProductOptions, ColorPicker, LogoUploader, TextEditor, PositionControls, Configurator
-    editor/         # Fabric.js 2D CanvasEditor synchronized with Zustand
-    preview/        # Three.js Scene + GLB Tent3D viewer with wall attachment & LED kit
-    common/         # PriceSummary & Mock Shopify Cart drawer
-  store/            # Centralized Zustand store + undo history + API actions
-  services/         # pricingService, shopifyService, pdfService (clean API boundaries)
-  utils/            # modelMapping (GLB inspector/mapper), sectionSpecs, textureCompositor
-  types/            # Shared TypeScript interfaces for client & server
-server/
-  routes/           # Express endpoints (/api/pricing, /api/cart)
-  services/         # pricingEngine (catalog & rules), shopifyService (mock storefront store)
-  server.ts         # Express app entrypoint
-public/
-  models/           # Extracted GLB 3D models (Tent_8_8.glb, Tent 6.5_6.5.glb, Tent_5_5.glb)
+```bash
+npm run dev:client
 ```
 
-### Extending to Future Products (Shoes, Furniture, Apparel)
-- **Section Specs (`src/utils/sectionSpecs.ts`)**: New products only declare their own `SectionSpec` dimensions and option lists.
-- **GLB Mapper (`src/utils/modelMapping.ts`)**: Material/node role resolution decouples React components from specific mesh names.
-- **Pricing Catalog (`server/services/pricingEngine.ts`)**: Keyed by `productId`, allowing multi-product pricing rules without touching UI code.
+Starts the Vite frontend.
 
----
-
-## Configuration Data Structure
-
-```json
-{
-  "configurationId": "CFG-26A9K2P",
-  "productId": "custom-canopy-10x10",
-  "productName": "10x10 Logo Canopy Tent",
-  "modelKey": "tent-8x8",
-  "frameOption": "with-frame",
-  "sideWallOption": "3-walls-single",
-  "halfWallOption": "set-of-2-single",
-  "sections": {
-    "roof": { "id": "roof", "label": "Roof & Valance", "color": "#FFFFFF", "elements": [] },
-    "frontWall": { "id": "frontWall", "label": "Back Wall (Main)", "color": "#FFFFFF", "elements": [] },
-    "leftWall": { "id": "leftWall", "label": "Left Side Wall", "color": "#FFFFFF", "elements": [] },
-    "rightWall": { "id": "rightWall", "label": "Right Side Wall", "color": "#FFFFFF", "elements": [] },
-    "halfWalls": { "id": "halfWalls", "label": "Half Walls (Set of 2)", "color": "#FFFFFF", "elements": [] }
-  },
-  "customizations": [],
-  "pricing": {
-    "basePrice": 849,
-    "variantCosts": 568,
-    "customizationCost": 0,
-    "totalPrice": 1417,
-    "currency": "USD",
-    "lineItems": []
-  }
-}
+```bash
+npm run dev:server
 ```
 
----
+Starts the Express backend.
 
-## APIs & Integration Boundaries
+```bash
+npm run build
+```
 
-### Dynamic Pricing API (`POST /api/pricing/calculate`)
-Accepts `productId`, `frameOption`, `sideWallOption`, `halfWallOption`, and `sections`, and returns itemized `lineItems`, `basePrice`, `variantCosts`, `customizationCost`, and `totalPrice`. Base kit starts at `$849`, with dynamic adjustments for:
-- Canopy-only (`-$260`) or Light-Up LED Frame (`+$195`)
-- 1 or 3 Full Side Walls (Single-Sided vs. Double-Sided print)
-- Set of 2 Half Walls (Single-Sided vs. Double-Sided print)
-- Non-white dye-sublimation colors, multi-panel graphic setup, extended artwork elements, and double-sided wall graphic proofing.
-
-### Mock Shopify Integration (`POST /api/cart/add`)
-`server/services/shopifyService.ts` and `src/services/shopifyService.ts` isolate all cart operations. Submitting **Add to Cart** sends `productId`, `selectedVariant` (SKU + options), `finalPrice`, `configurationId`, `uploadedAssets`, and full `configuration` JSON. To connect a live Shopify store, swap `MockShopifyCartStore.addItem` with a Shopify Storefront GraphQL `cartLinesAdd` mutation attaching custom attributes and uploaded asset CDN URLs.
-
-### PDF Generation (`src/services/pdfService.ts`)
-Uses `jsPDF` client-side to compile the production summary with the WebGL 3D screenshot (`preserveDrawingBuffer: true`), active 2D Fabric canvas snapshot, color swatches, artwork coordinates, and itemized pricing bound to `configurationId`.
+Runs TypeScript type checking and builds the production frontend.
 
 ---
 
-## Iframe Embedding
+## 🔌 API Endpoints
 
-Embed the configurator on any external page or Shopify theme section with:
+### Dynamic Pricing
+
+`POST /api/pricing/calculate`
+
+Calculates the total product price based on:
+
+- Product selection.
+- Frame configuration.
+- Side-wall and half-wall options.
+- Fabric colors and artwork customizations.
+- Printing and design surcharges.
+
+Returns the base price, variant costs, customization costs, line items, and final price.
+
+### Cart Integration
+
+`POST /api/cart/add`
+
+Accepts:
+- Product ID.
+- Selected variant and SKU.
+- Final product price.
+- Configuration ID.
+- Uploaded asset metadata.
+- Complete configuration JSON.
+
+**Note:** The current implementation uses a mock Shopify integration. It does not create real Shopify orders or initiate checkout.
+
+---
+
+## 🔗 Iframe Integration
+
+The configurator can be embedded into an external website or Shopify theme.
 
 ```html
 <iframe
-  src="http://localhost:5173/?embed=true"
+  src="https://canopy-configurator-lime.vercel.app/?embed=true"
   title="10x10 Custom Logo Canopy Tent Configurator"
   width="100%"
   height="860"
   style="border: 1px solid #e2e8f0; border-radius: 16px;"
-  loading="lazy"
-></iframe>
+  loading="lazy">
+</iframe>
+```
+
+For local development:
+
+```html
+<iframe
+  src="http://localhost:5173/?embed=true"
+  width="100%"
+  height="860">
+</iframe>
 ```
 
 ---
 
-## Known Limitations
+## 🧩 Architecture & Extensibility
 
-- The supplied GLB archives contain the canopy fabric roof/valance and aluminum leg/truss frame, without baked side/half wall geometries; full walls and half walls are dynamically generated in Three.js anchored to each GLB's inspected bounding box and eave height.
-- Cart persistence uses an in-memory mock Express store (reset on server restart) rather than a live Shopify Storefront checkout session.
-- Uploaded logo images are stored as base64 Data URLs in configuration state rather than uploaded to an external object store (e.g., S3/Shopify Files).
+The application follows a modular architecture designed to support future product configurators.
+
+| Module | Responsibility |
+|---|---|
+| Section Specs | Defines product sections, dimensions, and customization options |
+| GLB Model Mapper | Resolves 3D model nodes and materials independently of mesh names |
+| Zustand Store | Centralizes configuration state and undo history |
+| Texture Compositor | Synchronizes artwork with 3D product surfaces |
+| Pricing Engine | Maintains product-specific pricing rules |
+| PDF Service | Generates downloadable product specifications |
+
+### Extending to Other Products
+
+The architecture can be extended to support products such as:
+
+- Furniture
+- Shoes
+- Apparel
+- Promotional displays
+- Custom merchandise
+
+New products can define their own section specifications, model mappings, and pricing rules without requiring a complete redesign of the configurator.
+
+---
+
+## ⚠️ Current Limitations
+
+- The supplied GLB models contain roof, valance, and aluminum frame geometries. Side walls and half walls are dynamically generated in Three.js.
+- Shopify integration is currently mocked. No real checkout or order creation is supported.
+- Cart data is stored in an in-memory Express store and resets when the backend restarts.
+- Uploaded logos are maintained as base64 Data URLs in configuration state rather than being uploaded to permanent cloud storage.
+
+---
+
+## 👩‍💻 Developer
+
+**Sathwika Anumula**
+
+Computer Science and Engineering | Full Stack Development
+
+- GitHub: [@cse23r01a05cq](https://github.com/cse23r01a05cq)
+- LinkedIn: [Sathwika Anumula](https://linkedin.com/in/sathwika-anumula-83bb87290)
+
+---
+
+<p align="center">
+  <b>Designed to make product customization interactive, visual, and extensible.</b>
+  <br/>
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
